@@ -1,0 +1,64 @@
+{
+    "name":  "@local/dsh-workbuddy-guard",
+    "displayName":  "WorkBuddy 连接器 · 限流提醒副本",
+    "description":  "WorkBuddy 连接器（独立副本，单独的数据目录与路由）：接入国际版 / 国内版模型，记录免费模型的恢复可用时间，并提醒额度用量。",
+    "icon":  "./assets/icon.svg",
+    "version":  "0.3.18",
+    "author":  "sunzhengnan",
+    "keywords":  [
+                     "dsh-plugin",
+                     "deepseek-harness",
+                     "workbuddy",
+                     "workbuddy-ai",
+                     "codebuddy",
+                     "model-provider"
+                 ],
+    "type":  "module",
+    "main":  "lib/index.js",
+    "exports":  {
+                    ".":  {
+                              "default":  "./lib/index.js"
+                          },
+                    "./client":  {
+                                     "default":  "./client.js"
+                                 },
+                    "./cordis.patch.yml":  "./cordis.patch.yml",
+                    "./package.json":  "./package.json",
+                    "./locale/*.json":  "./locale/*.json"
+                },
+    "files":  [
+                  "lib",
+                  "client.js",
+                  "cordis.patch.yml",
+                  "locale",
+                  "assets",
+                  "README.md",
+                  "README.en.md",
+                  "LICENSE"
+              ],
+    "engines":  {
+                    "dsh":  "\u003e=0.2.0-rc.2 || \u003e=0.3.0-0",
+                    "node":  "^22.19.0 || \u003e=24.0.0"
+                },
+    "license":  "MIT",
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           },
+                "client":  {
+                               "platform":  "web",
+                               "inject":  [
+                                              "@deepseek-ai/dsh-client-ui-slots"
+                                          ]
+                           }
+            },
+    "peerDependencies":  {
+                             "@deepseek-ai/dsh-llm":  "\u003e=0.2.0-rc.2",
+                             "@deepseek-ai/dsh-llm-pi-ai":  "\u003e=0.2.0-rc.2",
+                             "@earendil-works/pi-ai":  "\u003e=0.85.1 \u003c2"
+                         },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/testpaper007/dsh-workbuddy-UI.git"
+                   }
+}

@@ -1,0 +1,5 @@
+# Independent copy of dsh-workbuddy-connect with cooldown reminders.
+# Loads as a separate bundle row; the original @sixzjd/dsh-workbuddy-connect stays untouched.
+- insert:
+    - id: llm-workbuddy-guard
+      name: '@local/dsh-workbuddy-guard'
